@@ -1,561 +1,229 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>GyanCut - Video Editor</title>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday</title>
 <style>
-*{
-    box-sizing:border-box;
-    margin:0;
-    padding:0;
-}
-
-body{
-    background:#0d0e11;
-    color:#fff;
-    font-family:Arial,Helvetica,sans-serif;
-    overflow:hidden;
-}
-
-/* TOP BAR */
-.topbar{
-    height:58px;
-    background:#17181c;
-    border-bottom:1px solid #292b31;
-    display:flex;
-    align-items:center;
-    padding:0 18px;
-    gap:15px;
-}
-
-.logo{
-    font-size:21px;
-    font-weight:bold;
-}
-
-.logo span{
-    color:#a855f7;
-}
-
-.project-name{
-    color:#8d8f98;
-    font-size:14px;
-}
-
-.import-btn{
-    margin-left:auto;
-    background:#8b5cf6;
-    color:white;
-    border:none;
-    padding:10px 18px;
-    border-radius:8px;
-    font-weight:bold;
-    cursor:pointer;
-}
-
-.import-btn:hover{
-    background:#7c3aed;
-}
-
-/* MAIN */
-.main{
-    display:flex;
-    height:calc(100vh - 58px);
-}
-
-/* SIDEBAR */
-.sidebar{
-    width:190px;
-    background:#15161a;
-    border-right:1px solid #292b31;
-    padding:10px 7px;
-    overflow-y:auto;
-}
-
-.menu{
-    display:block;
-    color:#aeb0b8;
-    text-decoration:none;
-    padding:12px 10px;
-    border-radius:8px;
-    margin-bottom:3px;
-    font-size:14px;
-}
-
-.menu:hover,
-.menu.active{
-    background:#29202f;
-    color:#fff;
-}
-
-/* WORKSPACE */
-.workspace{
-    flex:1;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
-}
-
-/* PREVIEW */
-.preview-area{
-    flex:1;
-    background:#08090b;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    position:relative;
-    overflow:hidden;
-}
-
-#videoPreview{
-    max-width:88%;
-    max-height:88%;
-    display:none;
-    border-radius:4px;
-}
-
-.empty{
-    text-align:center;
-    color:#686a72;
-}
-
-.empty-icon{
-    font-size:48px;
-    margin-bottom:12px;
-}
-
-.empty p{
-    font-size:14px;
-}
-
-/* TOOLBAR */
-.toolbar{
-    min-height:72px;
-    background:#17181c;
-    border-top:1px solid #292b31;
-    border-bottom:1px solid #292b31;
-    display:flex;
-    align-items:center;
-    gap:8px;
-    padding:10px;
-    overflow-x:auto;
-}
-
-.tool{
-    min-width:75px;
-    background:#23252b;
-    color:#ddd;
-    border:1px solid #33353d;
-    border-radius:8px;
-    padding:9px 12px;
-    cursor:pointer;
-    text-align:center;
-    font-size:12px;
-}
-
-.tool:hover{
-    background:#30283a;
-    border-color:#8b5cf6;
-}
-
-.tool-icon{
-    display:block;
-    font-size:20px;
-    margin-bottom:4px;
-}
-
-/* TIMELINE */
-.timeline{
-    height:210px;
-    background:#121318;
-    padding:10px;
-    overflow:auto;
-}
-
-.timeline-head{
-    display:flex;
-    justify-content:space-between;
-    color:#777983;
-    font-size:11px;
-    margin-bottom:7px;
-}
-
-.track-label{
-    color:#777983;
-    font-size:10px;
-    margin:6px 0;
-}
-
-.track{
-    height:52px;
-    background:#0b0c0f;
-    border:1px solid #292b31;
-    border-radius:6px;
-    margin-bottom:9px;
-    padding:5px;
-    position:relative;
-}
-
-.clip{
-    height:100%;
-    min-width:160px;
-    width:220px;
-    background:#7137c8;
-    border-radius:5px;
-    padding:12px;
-    font-size:12px;
-    overflow:hidden;
-    white-space:nowrap;
-}
-
-.audio-track{
-    background:#174f4b;
-}
-
-/* MOBILE */
-@media(max-width:700px){
-
-    .sidebar{
-        width:62px;
-    }
-
-    .menu{
-        font-size:0;
-        text-align:center;
-        padding:12px 3px;
-    }
-
-    .menu::first-letter{
-        font-size:20px;
-    }
-
-    .project-name{
-        display:none;
-    }
-
-    .logo{
-        font-size:18px;
-    }
-
-    .timeline{
-        height:180px;
-    }
-
-    .toolbar{
-        min-height:70px;
-    }
-}
+:root{color-scheme:dark;--gold:#e9c46a;--ink:#050606;box-sizing:border-box}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;-webkit-tap-highlight-color:transparent}
+/* blurred backdrop built from the photo itself */
+#bg{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) brightness(.35) saturate(1.2);opacity:0;transition:opacity 1.5s}
+#bg.on{opacity:1}
+#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:var(--ink);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#cv{width:100%;height:100%;display:block}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45));}
+#shade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,0));opacity:0;transition:opacity 1.2s;pointer-events:none}
+#shade.go{opacity:1}
+/* HUD */
+#hud{position:absolute;left:14px;right:14px;top:12px;font:11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:rgba(233,196,106,.9);display:flex;justify-content:space-between;transition:opacity .8s}
+#bar{position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.hide{opacity:0!important}
+/* title */
+#title{position:absolute;left:0;right:0;bottom:6%;text-align:center;color:#fff;pointer-events:none}
+#t1{display:block;font-size:var(--s1);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;font-weight:400;color:rgba(255,255,255,.88)}
+#t2{display:block;font-size:var(--s2);font-style:italic;font-weight:500;line-height:1.05;margin-top:.1em;white-space:nowrap;background:linear-gradient(180deg,#fff3c4,#e9c46a 55%,#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(0,0,0,.6))}
+#rule{width:0;height:1px;margin:.7em auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition:width 1.2s .9s}
+#name{font-size:var(--s1);letter-spacing:.3em;text-transform:uppercase;margin-top:.8em;color:rgba(255,255,255,.75);opacity:0;transition:opacity 1s 1.4s}
+.ch{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(10px)}
+.go .ch{animation:in .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.05s)}
+.go #rule{width:60%}.go #name{opacity:1}
+@keyframes in{to{opacity:1;transform:none;filter:blur(0)}}
+#cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+/* intro + replay */
+#intro{position:fixed;inset:0;z-index:5;background:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .7s}
+#intro p{margin:0;font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.3em;color:rgba(233,196,106,.85)}
+button{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(233,196,106,.6);border-radius:30px;padding:12px 26px;cursor:pointer;transition:background .3s}
+button:hover{background:rgba(233,196,106,.15)}
+#re{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;padding:8px 14px;font-size:10px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
 </style>
 </head>
-
 <body>
-
-<!-- TOP BAR -->
-<header class="topbar">
-
-    <div class="logo">
-        ✂️ Gyan<span>Cut</span>
-    </div>
-
-    <div class="project-name">
-        My Video Project
-    </div>
-
-    <button class="import-btn" onclick="openFile()">
-        ＋ Import
-    </button>
-
-    <input
-        type="file"
-        id="fileInput"
-        accept="video/*,image/*"
-        hidden
-        onchange="importMedia(this)"
-    >
-
-</header>
-
-
-<!-- MAIN -->
-<div class="main">
-
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-
-        <a class="menu active" href="index.html">
-            🎬 Editor
-        </a>
-
-        <a class="menu" href="media.html">
-            📁 Media
-        </a>
-
-        <a class="menu" href="trim.html">
-            ✂️ Trim
-        </a>
-
-        <a class="menu" href="text.html">
-            📝 Text
-        </a>
-
-        <a class="menu" href="audio.html">
-            🎵 Audio
-        </a>
-
-        <a class="menu" href="filters.html">
-            🎨 Filters
-        </a>
-
-        <a class="menu" href="speed.html">
-            ⚡ Speed
-        </a>
-
-        <a class="menu" href="transform.html">
-            🔄 Transform
-        </a>
-
-        <a class="menu" href="effects.html">
-            ✨ Effects
-        </a>
-
-        <a class="menu" href="stickers.html">
-            ⭐ Stickers
-        </a>
-
-        <a class="menu" href="timeline.html">
-            🎞️ Timeline
-        </a>
-
-        <a class="menu" href="preview.html">
-            👁️ Preview
-        </a>
-
-        <a class="menu" href="export.html">
-            📤 Export
-        </a>
-
-        <a class="menu" href="settings.html">
-            ⚙️ Settings
-        </a>
-
-    </aside>
-
-
-    <!-- EDITOR -->
-    <section class="workspace">
-
-        <!-- VIDEO PREVIEW -->
-        <div class="preview-area">
-
-            <video
-                id="videoPreview"
-                controls
-                playsinline>
-            </video>
-
-            <div class="empty" id="emptyScreen">
-
-                <div class="empty-icon">
-                    🎬
-                </div>
-
-                <p>
-                    Import a video or photo to start editing
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- EDITING TOOLS -->
-        <div class="toolbar">
-
-            <button class="tool" onclick="go('media.html')">
-                <span class="tool-icon">📁</span>
-                Media
-            </button>
-
-            <button class="tool" onclick="go('trim.html')">
-                <span class="tool-icon">✂️</span>
-                Trim
-            </button>
-
-            <button class="tool" onclick="go('text.html')">
-                <span class="tool-icon">📝</span>
-                Text
-            </button>
-
-            <button class="tool" onclick="go('audio.html')">
-                <span class="tool-icon">🎵</span>
-                Audio
-            </button>
-
-            <button class="tool" onclick="go('filters.html')">
-                <span class="tool-icon">🎨</span>
-                Filters
-            </button>
-
-            <button class="tool" onclick="go('speed.html')">
-                <span class="tool-icon">⚡</span>
-                Speed
-            </button>
-
-            <button class="tool" onclick="go('transform.html')">
-                <span class="tool-icon">🔄</span>
-                Transform
-            </button>
-
-            <button class="tool" onclick="go('effects.html')">
-                <span class="tool-icon">✨</span>
-                Effects
-            </button>
-
-            <button class="tool" onclick="go('stickers.html')">
-                <span class="tool-icon">⭐</span>
-                Stickers
-            </button>
-
-        </div>
-
-
-        <!-- TIMELINE -->
-        <div class="timeline">
-
-            <div class="timeline-head">
-                <span>🎞️ TIMELINE</span>
-                <span id="duration">00:00</span>
-            </div>
-
-            <div class="track-label">
-                VIDEO
-            </div>
-
-            <div class="track">
-
-                <div
-                    class="clip"
-                    id="videoClip">
-                    Import media
-                </div>
-
-            </div>
-
-
-            <div class="track-label">
-                AUDIO
-            </div>
-
-            <div class="track">
-
-                <div
-                    class="clip audio-track"
-                    style="width:160px">
-                    🎵 Audio track
-                </div>
-
-            </div>
-
-        </div>
-
-    </section>
-
+<div id="bg"></div>
+<div id="wrap">
+  <canvas id="cv"></canvas><div id="vig"></div><div id="shade"></div>
+  <div id="bar"></div>
+  <div id="hud"><span id="ph">INITIALISING</span><span id="pc">0%</span></div>
+  <div id="title"><span id="t1"></span><span id="t2"></span><div id="rule"></div><div id="name"></div></div>
 </div>
-
+<canvas id="cf"></canvas>
+<button id="re">Replay</button>
+<div id="intro"><p>A SMALL SURPRISE</p><button id="go">Begin</button></div>
 
 <script>
+/* ---------- CONFIG ---------- */
+const CONFIG = {
+  src: "photo.jpg",       // photo path or data URI
+  line1: "Happy",
+  line2: "Birthday",
+  name: "",             // optional, e.g. "Priya"
+  cols: 100,            // ASCII detail (more = finer)
+  buildTime: 1.2,       // seconds: ASCII builds in
+  revealTime: 3.6       // seconds: ASCII resolves into the photo
+};
 
-function openFile(){
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const RAMP = " .:-=+*#%@", GLITCH = "01<>/\\{}+*#@%&";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const cv = $("cv"), ctx = cv.getContext("2d"), wrap = $("wrap");
+const cf = $("cf"), cx = cf.getContext("2d");
+let img, W, H, cols, rows, cw, ch, lum, rgb, appear, thresh, revealed, layer, lctx;
+let t0, raf, done, titleOn, started = false;
 
-    document
-        .getElementById("fileInput")
-        .click();
-
+/* ---------- title text ---------- */
+function buildTitle() {
+  const fill = (el, s, off) => {
+    el.innerHTML = "";
+    [...s].forEach((c, i) => {
+      const e = document.createElement("span");
+      e.className = "ch"; e.textContent = c === " " ? "\u00A0" : c;
+      e.style.setProperty("--i", i + off); el.appendChild(e);
+    });
+  };
+  fill($("t1"), CONFIG.line1, 0);
+  fill($("t2"), CONFIG.line2, CONFIG.line1.length + 2);
+  $("name").textContent = CONFIG.name ? "For " + CONFIG.name : "";
 }
 
-
-function importMedia(input){
-
-    const file = input.files[0];
-
-    if(!file){
-        return;
-    }
-
-    const url = URL.createObjectURL(file);
-
-    const video =
-        document.getElementById("videoPreview");
-
-    const empty =
-        document.getElementById("emptyScreen");
-
-    const clip =
-        document.getElementById("videoClip");
-
-
-    if(file.type.startsWith("video/")){
-
-        video.src = url;
-
-        video.style.display = "block";
-
-        empty.style.display = "none";
-
-        video.onloadedmetadata = function(){
-
-            const minutes =
-                Math.floor(video.duration / 60);
-
-            const seconds =
-                Math.floor(video.duration % 60);
-
-            document.getElementById("duration")
-                .textContent =
-                String(minutes).padStart(2,"0")
-                + ":" +
-                String(seconds).padStart(2,"0");
-
-        };
-
-    }
-
-    else if(file.type.startsWith("image/")){
-
-        video.style.display = "none";
-
-        empty.innerHTML =
-            '<div class="empty-icon">🖼️</div>' +
-            '<p>' + file.name + '</p>';
-
-    }
-
-
-    clip.textContent = file.name;
-
-    localStorage.setItem(
-        "mediaName",
-        file.name
-    );
-
-    localStorage.setItem(
-        "mediaURL",
-        url
-    );
-
+/* ---------- layout ---------- */
+function fit() {
+  const r = W / H;
+  let h = innerHeight, w = h * r;
+  if (w > innerWidth) { w = innerWidth; h = w / r; }
+  wrap.style.width = w + "px"; wrap.style.height = h + "px";
+  wrap.style.setProperty("--s1", w * 0.04 + "px");
+  wrap.style.setProperty("--s2", w * 0.15 + "px");
+  cf.width = innerWidth; cf.height = innerHeight;
 }
 
+/* ---------- setup ---------- */
+function init() {
+  W = img.naturalWidth; H = img.naturalHeight;
+  cv.width = W; cv.height = H;
+  cols = CONFIG.cols; cw = W / cols; rows = Math.round(H / (cw * 2)); ch = H / rows;
 
-function go(page){
+  // sample the photo down to one pixel per ASCII cell
+  const s = document.createElement("canvas"); s.width = cols; s.height = rows;
+  const sc = s.getContext("2d"); sc.drawImage(img, 0, 0, cols, rows);
+  const d = sc.getImageData(0, 0, cols, rows).data, n = cols * rows;
+  lum = new Float32Array(n); rgb = []; appear = new Float32Array(n); thresh = new Float32Array(n);
+  for (let i = 0; i < n; i++) {
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2];
+    lum[i] = (0.299 * r + 0.587 * g + 0.114 * b) / 255; rgb.push([r, g, b]);
+  }
+  // layer that accumulates the revealed (real) photo cells
+  layer = document.createElement("canvas"); layer.width = W; layer.height = H; lctx = layer.getContext("2d");
 
-    window.location.href = page;
-
+  $("bg").style.backgroundImage = "url(" + CONFIG.src + ")";
+  buildTitle(); fit(); addEventListener("resize", fit);
 }
 
+/* ---------- main animation ---------- */
+function play() {
+  cancelAnimationFrame(raf);
+  const A = CONFIG.buildTime;
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = y * cols + x;
+    appear[i] = (y / rows) * A * 0.55 + Math.random() * A * 0.45; // when a cell shows up
+    thresh[i] = (y / rows) * 0.72 + Math.random() * 0.28;         // when it turns into the photo
+  }
+  revealed = new Uint8Array(cols * rows); lctx.clearRect(0, 0, W, H);
+  done = false; titleOn = false; parts.length = 0; dust.length = 0; cfOn = false;
+  $("title").classList.remove("go"); $("shade").classList.remove("go");
+  $("hud").classList.remove("hide"); $("bar").classList.remove("hide"); $("bar").style.width = 0;
+  $("bg").classList.add("on"); buildTitle();
+  if (reduce) { finish(true); return; }
+  t0 = performance.now(); raf = requestAnimationFrame(frame);
+}
+
+function frame(now) {
+  raf = requestAnimationFrame(frame);
+  const t = (now - t0) / 1000, A = CONFIG.buildTime;
+  const p = Math.min(1, Math.max(0, (t - A * 0.7) / CONFIG.revealTime)), q = p * 1.15;
+
+  ctx.fillStyle = "#050606"; ctx.fillRect(0, 0, W, H);
+  ctx.font = "bold " + cw * 1.7 + "px monospace"; ctx.textBaseline = "top";
+
+  for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+    const i = y * cols + x;
+    if (revealed[i] || t < appear[i]) continue;
+    if (q >= thresh[i]) {                       // turn this cell into the real photo
+      revealed[i] = 1;
+      lctx.drawImage(img, x * cw, y * ch, cw, ch, x * cw, y * ch, cw + 0.6, ch + 0.6);
+      continue;
+    }
+    let chr, col;
+    if (t < appear[i] + 0.2) { chr = GLITCH[(Math.random() * GLITCH.length) | 0]; col = "#e9c46a"; }
+    else {
+      const b = Math.min(0.999, Math.max(0, lum[i] + 0.08 * Math.sin(t * 6 + x * 0.3 + y * 0.4)));
+      chr = RAMP[(b * RAMP.length) | 0]; if (chr === " ") continue;
+      if (thresh[i] - q < 0.07) col = "#fff";   // glowing scan edge
+      else { const c = rgb[i]; col = `rgb(${Math.min(255, c[0] * 1.2 + 35)},${Math.min(255, c[1] * 1.2 + 35)},${Math.min(255, c[2] * 1.2 + 35)})`; }
+    }
+    ctx.fillStyle = col; ctx.fillText(chr, x * cw, y * ch);
+  }
+  ctx.drawImage(layer, 0, 0);
+
+  // HUD
+  $("ph").textContent = p === 0 ? "BUILDING" : p < 1 ? "DECODING" : "COMPLETE";
+  $("pc").textContent = Math.round(p * 100) + "%"; $("bar").style.width = p * 100 + "%";
+
+  if (p >= 0.55 && !titleOn) celebrate();
+  if (p >= 1 && !done) finish(false);
+}
+
+function celebrate() {
+  titleOn = true;
+  $("title").classList.add("go"); $("shade").classList.add("go");
+  burst(innerWidth * 0.1, innerHeight * 0.85, 1); burst(innerWidth * 0.9, innerHeight * 0.85, -1);
+  cfOn = true;
+}
+function finish(instant) {
+  done = true; cancelAnimationFrame(raf);
+  ctx.drawImage(img, 0, 0, W, H);
+  $("hud").classList.add("hide"); $("bar").classList.add("hide");
+  if (instant) { $("title").classList.add("go"); $("shade").classList.add("go"); }
+}
+
+/* ---------- confetti + gold dust ---------- */
+const parts = [], dust = []; let cfOn = false;
+const COLORS = ["#e9c46a", "#fff3c4", "#f4a6b7", "#ffffff", "#b8862b"];
+function burst(x, y, dir) {
+  if (reduce) return;
+  for (let i = 0; i < 70; i++) parts.push({
+    x, y, vx: dir * (2 + Math.random() * 9), vy: -(7 + Math.random() * 11),
+    w: 5 + Math.random() * 6, h: 3 + Math.random() * 4, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4,
+    c: COLORS[(Math.random() * COLORS.length) | 0]
+  });
+}
+function cfLoop() {
+  requestAnimationFrame(cfLoop);
+  cx.clearRect(0, 0, cf.width, cf.height);
+  if (cfOn && !reduce && Math.random() < 0.35)
+    dust.push({ x: Math.random() * innerWidth, y: innerHeight + 10, vy: 0.6 + Math.random() * 1.2, r: 1 + Math.random() * 2.5, a: 0, ph: Math.random() * 6 });
+  for (let i = parts.length - 1; i >= 0; i--) {
+    const q = parts[i]; q.x += q.vx; q.y += q.vy; q.vy = Math.min(q.vy + 0.22, 4.5); q.vx *= 0.985; q.r += q.vr;
+    if (q.y > innerHeight + 20) { parts.splice(i, 1); continue; }
+    cx.save(); cx.translate(q.x, q.y); cx.rotate(q.r); cx.fillStyle = q.c; cx.fillRect(-q.w / 2, -q.h / 2, q.w, q.h); cx.restore();
+  }
+  for (let i = dust.length - 1; i >= 0; i--) {
+    const d = dust[i]; d.y -= d.vy; d.ph += 0.03; d.x += Math.sin(d.ph) * 0.4;
+    d.a = Math.min(0.8, d.a + 0.02) * (d.y < 80 ? d.y / 80 : 1);
+    if (d.y < -10) { dust.splice(i, 1); continue; }
+    cx.globalAlpha = Math.max(0, d.a); cx.fillStyle = "#ffe9a8"; cx.shadowColor = "#e9c46a"; cx.shadowBlur = 8;
+    cx.beginPath(); cx.arc(d.x, d.y, d.r, 0, 6.283); cx.fill();
+  }
+  cx.globalAlpha = 1; cx.shadowBlur = 0;
+}
+
+/* ---------- boot ---------- */
+$("go").onclick = () => { $("intro").classList.add("hide"); setTimeout(() => $("intro").style.display = "none", 700); play(); };
+$("re").onclick = play;
+img = new Image();
+img.onload = () => { init(); cfLoop(); };
+img.src = CONFIG.src;
 </script>
-
 </body>
 </html>
