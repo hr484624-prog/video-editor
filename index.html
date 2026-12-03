@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Happy Birthday</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--gold:#e9c46a;--ink:#050606;box-sizing:border-box}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;font-family:"Iowan Old Style","Palatino Linotype",Georgia,serif;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;font-family:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;-webkit-tap-highlight-color:transparent}
 /* blurred backdrop built from the photo itself */
 #bg{position:fixed;inset:-40px;background-size:cover;background-position:center;filter:blur(36px) brightness(.35) saturate(1.2);opacity:0;transition:opacity 1.5s}
 #bg.on{opacity:1}
-#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:var(--ink);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#wrap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;background:var(--ink);border-radius:2px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 #cv{width:100%;height:100%;display:block}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.45));}
-#shade{position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,0));opacity:0;transition:opacity 1.2s;pointer-events:none}
+#shade{position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,0));opacity:0;transition:opacity 1.2s;pointer-events:none}
 #shade.go{opacity:1}
 /* HUD */
 #hud{position:absolute;left:14px;right:14px;top:12px;font:11px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:rgba(233,196,106,.9);display:flex;justify-content:space-between;transition:opacity .8s}
 #bar{position:absolute;left:0;top:0;height:2px;width:0;background:var(--gold);box-shadow:0 0 10px var(--gold)}
 .hide{opacity:0!important}
 /* title */
-#title{position:absolute;left:0;right:0;bottom:6%;text-align:center;color:#fff;pointer-events:none}
-#t1{display:block;font-size:var(--s1);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;font-weight:400;color:rgba(255,255,255,.88)}
-#t2{display:block;font-size:var(--s2);font-style:italic;font-weight:500;line-height:1.05;margin-top:.1em;white-space:nowrap;background:linear-gradient(180deg,#fff3c4,#e9c46a 55%,#b8862b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 12px rgba(0,0,0,.6))}
+#title{position:absolute;left:0;right:0;bottom:5%;text-align:center;color:#fff;pointer-events:none}
+#t1{display:block;font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:var(--s1);letter-spacing:.5em;text-indent:.5em;text-transform:uppercase;font-weight:400;color:rgba(255,255,255,.88)}
+#t2{display:block;font-size:var(--s2);font-style:italic;font-weight:500;line-height:1.05;margin-top:.1em;white-space:nowrap;color:#f0cf7a;text-shadow:0 2px 14px rgba(0,0,0,.7),0 0 22px rgba(233,196,106,.45)}
 #rule{width:0;height:1px;margin:.7em auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);transition:width 1.2s .9s}
-#name{font-size:var(--s1);letter-spacing:.3em;text-transform:uppercase;margin-top:.8em;color:rgba(255,255,255,.75);opacity:0;transition:opacity 1s 1.4s}
+#name{font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:var(--s1);letter-spacing:.3em;text-transform:uppercase;margin-top:.8em;color:rgba(255,255,255,.75);opacity:0;transition:opacity 1s 1.4s}
 .ch{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(10px)}
-.go .ch{animation:in .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.05s)}
+.go .ch{animation:in .9s cubic-bezier(.2,.7,.2,1) forwards,sh 3.6s ease-in-out infinite;animation-delay:calc(var(--i)*.05s),calc(1.6s + var(--i)*.12s)}
+@keyframes sh{50%{color:#fff6cf}}
 .go #rule{width:60%}.go #name{opacity:1}
 @keyframes in{to{opacity:1;transform:none;filter:blur(0)}}
 #cf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
@@ -37,19 +39,30 @@ html,body{margin:0;height:100%;background:var(--ink);overflow:hidden;font-family
 button{font:12px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.2em;text-transform:uppercase;color:#fff;background:transparent;border:1px solid rgba(233,196,106,.6);border-radius:30px;padding:12px 26px;cursor:pointer;transition:background .3s}
 button:hover{background:rgba(233,196,106,.15)}
 #re{position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:4;padding:8px 14px;font-size:10px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px)}
+#frame{position:absolute;inset:10px;border:1px solid rgba(233,196,106,.55);pointer-events:none;opacity:0;transition:opacity 1.4s .4s}
+#frame.go{opacity:1}
+#grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#msg{font-family:Jost,system-ui,sans-serif;font-weight:300;font-size:calc(var(--s1)*.78);line-height:1.6;letter-spacing:.08em;color:rgba(255,255,255,.82);max-width:78%;margin:.9em auto 0;opacity:0;transition:opacity 1.2s 2s}
+.go #msg{opacity:1}
+#intro h1{margin:0;font-weight:500;font-style:italic;font-size:46px;color:#f0cf7a}
+#count{position:fixed;inset:0;z-index:6;background:var(--ink);display:none;align-items:center;justify-content:center}
+#count span{font-size:min(38vw,220px);font-style:italic;font-weight:500;color:#f0cf7a;text-shadow:0 0 40px rgba(233,196,106,.45);opacity:0}
+#count span.pop{animation:cd .9s ease-out forwards}
+@keyframes cd{0%{opacity:0;transform:scale(.4);filter:blur(12px)}30%{opacity:1;transform:scale(1);filter:blur(0)}80%{opacity:1}100%{opacity:0;transform:scale(1.5)}}
 </style>
 </head>
 <body>
 <div id="bg"></div>
 <div id="wrap">
-  <canvas id="cv"></canvas><div id="vig"></div><div id="shade"></div>
+  <canvas id="cv"></canvas><div id="vig"></div><div id="grain"></div><div id="frame"></div><div id="shade"></div>
   <div id="bar"></div>
   <div id="hud"><span id="ph">INITIALISING</span><span id="pc">0%</span></div>
-  <div id="title"><span id="t1"></span><span id="t2"></span><div id="rule"></div><div id="name"></div></div>
+  <div id="title"><span id="t1"></span><span id="t2"></span><div id="rule"></div><div id="name"></div><div id="msg"></div></div>
 </div>
 <canvas id="cf"></canvas>
 <button id="re">Replay</button>
-<div id="intro"><p>A SMALL SURPRISE</p><button id="go">Begin</button></div>
+<div id="count"><span></span></div>
+<div id="intro"><p>A SMALL SURPRISE FOR</p><h1 id="iname"></h1><button id="go">Begin</button></div>
 
 <script>
 /* ---------- CONFIG ---------- */
@@ -57,7 +70,8 @@ const CONFIG = {
   src: "IMG-20261203-WA0001.jpg",       // photo path or data URI
   line1: "Happy",
   line2: "Birthday",
-  name: "",             // optional, e.g. "Priya"
+  name: "Chanchal",     // optional
+  message: "May your day be filled with joy, light and everything you love.",
   cols: 100,            // ASCII detail (more = finer)
   buildTime: 1.2,       // seconds: ASCII builds in
   revealTime: 3.6       // seconds: ASCII resolves into the photo
@@ -66,7 +80,7 @@ const CONFIG = {
 /* ---------- helpers ---------- */
 const $ = id => document.getElementById(id);
 const RAMP = " .:-=+*#%@", GLITCH = "01<>/\\{}+*#@%&";
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduce = false; // use matchMedia("(prefers-reduced-motion: reduce)").matches to respect the phone's "reduce motion" setting
 const cv = $("cv"), ctx = cv.getContext("2d"), wrap = $("wrap");
 const cf = $("cf"), cx = cf.getContext("2d");
 let img, W, H, cols, rows, cw, ch, lum, rgb, appear, thresh, revealed, layer, lctx;
@@ -85,6 +99,7 @@ function buildTitle() {
   fill($("t1"), CONFIG.line1, 0);
   fill($("t2"), CONFIG.line2, CONFIG.line1.length + 2);
   $("name").textContent = CONFIG.name ? "For " + CONFIG.name : "";
+  $("msg").textContent = CONFIG.message;
 }
 
 /* ---------- layout ---------- */
@@ -94,7 +109,7 @@ function fit() {
   if (w > innerWidth) { w = innerWidth; h = w / r; }
   wrap.style.width = w + "px"; wrap.style.height = h + "px";
   wrap.style.setProperty("--s1", w * 0.04 + "px");
-  wrap.style.setProperty("--s2", w * 0.15 + "px");
+  wrap.style.setProperty("--s2", w * 0.19 + "px");
   cf.width = innerWidth; cf.height = innerHeight;
 }
 
@@ -117,7 +132,7 @@ function init() {
   layer = document.createElement("canvas"); layer.width = W; layer.height = H; lctx = layer.getContext("2d");
 
   $("bg").style.backgroundImage = "url(" + CONFIG.src + ")";
-  buildTitle(); fit(); addEventListener("resize", fit);
+  buildTitle(); $("iname").textContent = CONFIG.name; fit(); addEventListener("resize", fit);
 }
 
 /* ---------- main animation ---------- */
@@ -131,7 +146,7 @@ function play() {
   }
   revealed = new Uint8Array(cols * rows); lctx.clearRect(0, 0, W, H);
   done = false; titleOn = false; parts.length = 0; dust.length = 0; cfOn = false;
-  $("title").classList.remove("go"); $("shade").classList.remove("go");
+  $("title").classList.remove("go"); $("shade").classList.remove("go"); $("frame").classList.remove("go");
   $("hud").classList.remove("hide"); $("bar").classList.remove("hide"); $("bar").style.width = 0;
   $("bg").classList.add("on"); buildTitle();
   if (reduce) { finish(true); return; }
@@ -176,7 +191,7 @@ function frame(now) {
 
 function celebrate() {
   titleOn = true;
-  $("title").classList.add("go"); $("shade").classList.add("go");
+  $("title").classList.add("go"); $("shade").classList.add("go"); $("frame").classList.add("go");
   burst(innerWidth * 0.1, innerHeight * 0.85, 1); burst(innerWidth * 0.9, innerHeight * 0.85, -1);
   cfOn = true;
 }
@@ -184,7 +199,7 @@ function finish(instant) {
   done = true; cancelAnimationFrame(raf);
   ctx.drawImage(img, 0, 0, W, H);
   $("hud").classList.add("hide"); $("bar").classList.add("hide");
-  if (instant) { $("title").classList.add("go"); $("shade").classList.add("go"); }
+  if (instant) { $("title").classList.add("go"); $("shade").classList.add("go"); $("frame").classList.add("go"); }
 }
 
 /* ---------- confetti + gold dust ---------- */
@@ -218,9 +233,26 @@ function cfLoop() {
   cx.globalAlpha = 1; cx.shadowBlur = 0;
 }
 
+/* ---------- 3-2-1 countdown ---------- */
+let counting = false;
+function countdown() {
+  if (counting) return;
+  if (reduce) { play(); return; }
+  counting = true; cancelAnimationFrame(raf);
+  const box = $("count"), num = box.firstElementChild; let n = 3;
+  box.style.display = "flex";
+  const tick = () => {
+    if (n === 0) { box.style.display = "none"; counting = false; play(); return; }
+    num.textContent = n--;
+    num.classList.remove("pop"); void num.offsetWidth; num.classList.add("pop");
+    setTimeout(tick, 900);
+  };
+  tick();
+}
+
 /* ---------- boot ---------- */
-$("go").onclick = () => { $("intro").classList.add("hide"); setTimeout(() => $("intro").style.display = "none", 700); play(); };
-$("re").onclick = play;
+$("go").onclick = () => { $("intro").classList.add("hide"); setTimeout(() => $("intro").style.display = "none", 700); countdown(); };
+$("re").onclick = countdown;
 img = new Image();
 img.onload = () => { init(); cfLoop(); };
 img.src = CONFIG.src;
